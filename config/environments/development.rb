@@ -9,6 +9,8 @@ Rails.application.configure do
   # Do not eager load code on boot.
   config.eager_load = false
 
+  config.action_mailer.raise_delivery_errors = true
+
   # Show full error reports.
   config.consider_all_requests_local = true
 
@@ -26,17 +28,17 @@ Rails.application.configure do
   end
 
 
-config.action_mailer.delivery_method = :smtp
+  config.action_mailer.delivery_method = :smtp
 
-config.action_mailer.smtp_settings = {
-  address:              ENV['ADDRESS']
-  port:                 ENV['PORT'],
-  domain:               ENV['DOMAIN'],
-  user_name:            ENV['USER_NAME'],
-  password:             ENV['PASSWORD'],
-  authentication:       'plain',
-  enable_starttls_auto: true
-}
+# config.action_mailer.smtp_settings = {
+#   address:              ENV['ADDRESS'],
+#   port:                 ENV['PORT_SMTP'],
+#   domain:               ENV['DOMAIN'],
+#   user_name:            ENV['USER_NAME'],
+#   password:             ENV['PASSWORD'],
+#   authentication:       'plain',
+#   enable_starttls_auto: true
+# }
 
 
   # Change to :null_store to avoid any caching.

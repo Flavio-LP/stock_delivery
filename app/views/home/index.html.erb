@@ -1,1 +1,26 @@
-<h1>Teste</h1>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th scope="col">Símbolo</th>
+      <th scope="col">Moeda</th>
+      <th scope="col">Logo</th>
+      <th scope="col">Data</th>
+      <th scope="col">Preço</th>
+      <th scope="col">Preço/Lucro</th>
+      <th scope="col">Lucro p/ação</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @stocks_funds.each do |stock| %>
+      <tr>
+        <th scope="row"><%= stock[:data][:symbol] %></th>
+        <td><%= stock[:data][:currency] %></td>
+        <td><img src="<%= stock[:data][:logo] %>" alt="Logo" width="32"></td>
+        <td><%= stock[:data][:regularMarketTime] %></td>
+        <td><%= stock[:data][:regularMarketPrice] %></td>
+        <td><%= stock[:data][:priceEarnings] %></td>
+        <td><%= stock[:data][:earningsPerShare] %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
