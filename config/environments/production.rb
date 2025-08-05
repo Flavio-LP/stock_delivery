@@ -57,8 +57,23 @@ Rails.application.configure do
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false
 
+  config.action_mailer.delivery_method = :smtp
+config.action_mailer.smtp_settings = {
+  address:              ENV['ADDRESS'],
+  port:                 ENV['PORT_SMTP'],
+  domain:               ENV['DOMAIN'],
+  user_name:            ENV['USER_NAME'],
+  password:             ENV['PASSWORD'], # não esqueça de setar essa variável!
+  authentication:       'plain',
+  enable_starttls_auto: true
+}
+config.action_mailer.default_url_options = { host: ENV['DOMAIN'], protocol: 'https' }
+config.action_mailer.perform_deliveries = true
+config.action_mailer.raise_delivery_errors = true
+
+
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  #config.action_mailer.default_url_options = { host: "example.com" }
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
   # config.action_mailer.smtp_settings = {

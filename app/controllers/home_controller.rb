@@ -57,7 +57,8 @@ class HomeController < ApplicationController
 
             @stocks_funds << { data: stock_fund }
 
-            # UserMailer.welcome_email().deliver_now
         end
+
+        UserMailer.welcome_email(@stocks_funds).deliver_now
     end
 end
